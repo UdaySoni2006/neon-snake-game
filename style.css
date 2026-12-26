@@ -1,0 +1,294 @@
+
+/* ==========================
+   NEON SNAKE - MAIN STYLING
+   ========================== */
+
+:root {
+    --background: #080d12;
+    --panel: #101a20;
+    --neon: #00ff9c;
+    --cyan: #00d9ff;
+    --text: #e5fff4;
+    --muted: #718b85;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at top,
+            #102a28 0%,
+            #080d12 55%
+        );
+
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+/* MAIN CONTAINER */
+
+.game-container {
+    width: 100%;
+    max-width: 750px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+
+.logo span:last-child {
+    color: var(--neon);
+}
+
+.logo-icon {
+    color: var(--neon);
+    margin-right: 7px;
+}
+
+.status {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--neon);
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 10px var(--neon);
+}
+
+/* SCORE CARDS */
+
+.game-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    background: var(--panel);
+    border: 1px solid #1d3435;
+    border-radius: 10px;
+    padding: 16px 20px;
+}
+
+.info-card p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.info-card h2 {
+    color: var(--neon);
+    font-size: 30px;
+    margin-top: 5px;
+    text-shadow: 0 0 12px #00ff9c55;
+}
+
+/* GAME SECTION */
+
+.game-section {
+    background: var(--panel);
+    border: 1px solid #1d3435;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* CANVAS */
+
+.canvas-wrapper {
+    width: 100%;
+    position: relative;
+    background: #050a0e;
+    border: 1px solid #1b4840;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow:
+        0 0 20px #00ff9c12,
+        inset 0 0 30px #00ff9c08;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* START OVERLAY */
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    background: #050a0edc;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.overlay-content {
+    padding: 20px;
+}
+
+.overlay-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.overlay-content h1 {
+    font-size: clamp(42px, 9vw, 65px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #00ff9c66;
+}
+
+.overlay-content h1 span {
+    color: var(--neon);
+}
+
+.overlay-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+
+/* BUTTON */
+
+button {
+    background: var(--neon);
+    color: #06120d;
+
+    border: none;
+    border-radius: 5px;
+
+    padding: 14px 35px;
+
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #8affd0;
+    box-shadow: 0 0 25px #00ff9c77;
+    transform: translateY(-2px);
+}
+
+/* CONTROLS */
+
+.game-controls {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.game-controls p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.key-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+kbd {
+    display: inline-block;
+    background: #1b2b30;
+    border: 1px solid #34504c;
+    border-radius: 4px;
+    padding: 8px 13px;
+    color: var(--neon);
+    font-weight: bold;
+}
+
+.key-controls span {
+    margin-top: 5px;
+}
+
+.game-controls > span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #45615b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    .header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .game-section {
+        padding: 10px;
+    }
+
+    .info-card {
+        padding: 12px;
+    }
+
+    .info-card h2 {
+        font-size: 24px;
+    }
+}
